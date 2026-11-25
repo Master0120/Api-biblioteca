@@ -28,3 +28,11 @@ export default router;
 
 //npm run dev
 //npm run dev:frontend
+
+/* $git='C:\Program Files\Git\cmd\git.exe'
+
+& $git add .
+& $git commit -m "Actualización del proyecto"
+& $git push origin main
+
+*/

@@ -16,7 +16,7 @@ npm install --prefix biblioteca-frontend
 npm run dev:frontend
 ```
 
-La aplicación se abre en `http://localhost:4200`. Para trabajar con la API local, inicia el backend en otra terminal con `npm run dev`. La URL local está configurada en `src/environments/environment.development.ts`; la configuración de producción está en `src/environments/environment.ts`.
+La aplicación se abre en `http://localhost:4200`. El entorno de desarrollo y producción consultan la API publicada en Render, que devuelve los datos reales de MongoDB. Para usar una API local, cambia `apiUrl` en `src/environments/environment.development.ts` a `http://localhost:3000/api/v1` e inicia el backend en otra terminal con `npm run dev`.
 
 ## Funcionalidades
 

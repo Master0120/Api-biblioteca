@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { forkJoin } from 'rxjs';
@@ -17,6 +17,7 @@ import { LoanService } from '../services/loan.service';
 export class LoansPage implements OnInit {
   private readonly loanService = inject(LoanService);
   private readonly bookService = inject(BookService);
+  private readonly changeDetector = inject(ChangeDetectorRef);
 
   loans: Loan[] = [];
   books: Book[] = [];
@@ -64,10 +65,12 @@ export class LoansPage implements OnInit {
         this.loans = loans;
         this.books = books;
         this.loading = false;
+        this.changeDetector.markForCheck();
       },
       error: (error: unknown) => {
         this.errorMessage = getApiErrorMessage(error, 'No fue posible cargar los préstamos y libros.');
         this.loading = false;
+        this.changeDetector.markForCheck();
       },
     });
   }
@@ -97,9 +100,13 @@ export class LoansPage implements OnInit {
   showDetails(loan: Loan): void {
     this.errorMessage = '';
     this.loanService.getById(loan._id).subscribe({
-      next: (details) => (this.selectedLoan = details),
+      next: (details) => {
+        this.selectedLoan = details;
+        this.changeDetector.markForCheck();
+      },
       error: (error: unknown) => {
         this.errorMessage = getApiErrorMessage(error, 'No fue posible consultar el préstamo.');
+        this.changeDetector.markForCheck();
       },
     });
   }
@@ -121,11 +128,13 @@ export class LoansPage implements OnInit {
         this.successMessage = this.editingId ? 'Préstamo actualizado.' : 'Préstamo registrado.';
         this.modalOpen = false;
         this.saving = false;
+        this.changeDetector.markForCheck();
         this.loadLoans();
       },
       error: (error: unknown) => {
         this.errorMessage = getApiErrorMessage(error, 'No fue posible guardar el préstamo.');
         this.saving = false;
+        this.changeDetector.markForCheck();
       },
     });
   }
@@ -136,10 +145,12 @@ export class LoansPage implements OnInit {
     this.loanService.update(loan._id, { returned: true }).subscribe({
       next: () => {
         this.successMessage = 'Devolución registrada; el libro vuelve a estar disponible.';
+        this.changeDetector.markForCheck();
         this.loadLoans();
       },
       error: (error: unknown) => {
         this.errorMessage = getApiErrorMessage(error, 'No fue posible registrar la devolución.');
+        this.changeDetector.markForCheck();
       },
     });
   }
@@ -151,10 +162,12 @@ export class LoansPage implements OnInit {
       next: () => {
         this.successMessage = 'Préstamo eliminado.';
         if (this.selectedLoan?._id === loan._id) this.selectedLoan = null;
+        this.changeDetector.markForCheck();
         this.loadLoans();
       },
       error: (error: unknown) => {
         this.errorMessage = getApiErrorMessage(error, 'No fue posible eliminar el préstamo.');
+        this.changeDetector.markForCheck();
       },
     });
   }

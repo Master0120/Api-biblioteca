@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AuthorService } from '../services/author.service';
 import { Author, AuthorDTO } from '../models/author.model';
@@ -12,6 +12,7 @@ import { getApiErrorMessage } from '../../../shared/utils/api-error';
 })
 export class AuthorsPage implements OnInit {
   private readonly authorService = inject(AuthorService);
+  private readonly changeDetector = inject(ChangeDetectorRef);
 
   authors: Author[] = [];
   selectedAuthor: Author | null = null;
@@ -42,10 +43,12 @@ export class AuthorsPage implements OnInit {
       next: (authors) => {
         this.authors = authors;
         this.loading = false;
+        this.changeDetector.markForCheck();
       },
       error: (error: unknown) => {
         this.errorMessage = getApiErrorMessage(error, 'No fue posible cargar los autores.');
         this.loading = false;
+        this.changeDetector.markForCheck();
       },
     });
   }
@@ -71,9 +74,13 @@ export class AuthorsPage implements OnInit {
   showDetails(author: Author): void {
     this.errorMessage = '';
     this.authorService.getById(author._id).subscribe({
-      next: (details) => (this.selectedAuthor = details),
+      next: (details) => {
+        this.selectedAuthor = details;
+        this.changeDetector.markForCheck();
+      },
       error: (error: unknown) => {
         this.errorMessage = getApiErrorMessage(error, 'No fue posible consultar el autor.');
+        this.changeDetector.markForCheck();
       },
     });
   }
@@ -95,11 +102,13 @@ export class AuthorsPage implements OnInit {
         this.successMessage = this.editingId ? 'Autor actualizado.' : 'Autor creado.';
         this.modalOpen = false;
         this.saving = false;
+        this.changeDetector.markForCheck();
         this.loadAuthors();
       },
       error: (error: unknown) => {
         this.errorMessage = getApiErrorMessage(error, 'No fue posible guardar el autor.');
         this.saving = false;
+        this.changeDetector.markForCheck();
       },
     });
   }
@@ -111,10 +120,12 @@ export class AuthorsPage implements OnInit {
       next: () => {
         this.successMessage = 'Autor eliminado.';
         if (this.selectedAuthor?._id === author._id) this.selectedAuthor = null;
+        this.changeDetector.markForCheck();
         this.loadAuthors();
       },
       error: (error: unknown) => {
         this.errorMessage = getApiErrorMessage(error, 'No fue posible eliminar el autor.');
+        this.changeDetector.markForCheck();
       },
     });
   }

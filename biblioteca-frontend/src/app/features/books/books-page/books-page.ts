@@ -2,7 +2,7 @@
 //  muestra detalles y controla los formularios para crear y editar. 
 // También permite eliminar, muestra estados de carga y presenta mensajes de éxito o error.
 
-import { Component, inject, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { forkJoin } from 'rxjs';
 import { AuthorService } from '../../authors/services/author.service';
@@ -20,6 +20,7 @@ import { BookService } from '../services/book.service';
 export class BooksPage implements OnInit {
   private readonly bookService = inject(BookService);
   private readonly authorService = inject(AuthorService);
+  private readonly changeDetector = inject(ChangeDetectorRef);
 
   books: Book[] = [];
   authors: Author[] = [];
@@ -63,10 +64,12 @@ export class BooksPage implements OnInit {
         this.books = books;
         this.authors = authors;
         this.loading = false;
+        this.changeDetector.markForCheck();
       },
       error: (error: unknown) => {
         this.errorMessage = getApiErrorMessage(error, 'No fue posible cargar los libros y autores.');
         this.loading = false;
+        this.changeDetector.markForCheck();
       },
     });
   }
@@ -93,9 +96,13 @@ export class BooksPage implements OnInit {
   showDetails(book: Book): void {
     this.errorMessage = '';
     this.bookService.getById(book._id).subscribe({
-      next: (details) => (this.selectedBook = details),
+      next: (details) => {
+        this.selectedBook = details;
+        this.changeDetector.markForCheck();
+      },
       error: (error: unknown) => {
         this.errorMessage = getApiErrorMessage(error, 'No fue posible consultar el libro.');
+        this.changeDetector.markForCheck();
       },
     });
   }
@@ -118,11 +125,13 @@ export class BooksPage implements OnInit {
         this.successMessage = this.editingId ? 'Libro actualizado.' : 'Libro creado.';
         this.modalOpen = false;
         this.saving = false;
+        this.changeDetector.markForCheck();
         this.loadBooks();
       },
       error: (error: unknown) => {
         this.errorMessage = getApiErrorMessage(error, 'No fue posible guardar el libro.');
         this.saving = false;
+        this.changeDetector.markForCheck();
       },
     });
   }
@@ -134,10 +143,12 @@ export class BooksPage implements OnInit {
       next: () => {
         this.successMessage = 'Libro eliminado.';
         if (this.selectedBook?._id === book._id) this.selectedBook = null;
+        this.changeDetector.markForCheck();
         this.loadBooks();
       },
       error: (error: unknown) => {
         this.errorMessage = getApiErrorMessage(error, 'No fue posible eliminar el libro.');
+        this.changeDetector.markForCheck();
       },
     });
   }
