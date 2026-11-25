@@ -13,3 +13,29 @@
 body { min-width: 320px; min-height: 100vh; margin: 0; }
 button, input, select { font: inherit; }
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #b77832; outline-offset: 2px; }
+
+body:has(app-books-page, app-authors-page, app-loans-page) {
+  color-scheme: dark;
+  color: #f4f6fb;
+  background: #090d16;
+}
+
+.app-shell:has(app-books-page, app-authors-page, app-loans-page) {
+  background:
+    radial-gradient(ellipse at 9% 13%, #5910a532, transparent 22rem),
+    radial-gradient(ellipse at 91% 4%, #075e9a38, transparent 25rem),
+    radial-gradient(ellipse at 83% 18%, #078f7130, transparent 19rem),
+    radial-gradient(ellipse at 68% 7%, #621cc52b, transparent 19rem),
+    #090d16;
+}
+
+.app-shell:has(app-books-page, app-authors-page, app-loans-page) .main-content { width: min(100% - 2rem, 64rem); padding-block: 2rem 3.3rem; }
+.app-shell:has(app-books-page, app-authors-page, app-loans-page) .topbar { border-color: #ffffff1c; background: #0c111bd9; backdrop-filter: blur(14px); }
+.app-shell:has(app-books-page, app-authors-page, app-loans-page) .brand { color: #f4f6fb; }
+.app-shell:has(app-books-page, app-authors-page, app-loans-page) .brand-mark { background: linear-gradient(145deg, #1d6453, #263d75); }
+.app-shell:has(app-books-page, app-authors-page, app-loans-page) .brand small,
+.app-shell:has(app-books-page, app-authors-page, app-loans-page) .online { color: #b0b8c5; }
+.app-shell:has(app-books-page, app-authors-page, app-loans-page) nav a { color: #bdc3cf; }
+.app-shell:has(app-books-page, app-authors-page, app-loans-page) nav a:hover,
+.app-shell:has(app-books-page, app-authors-page, app-loans-page) nav a.active { background: linear-gradient(110deg, #22c9cd88, #7656e888); color: #fff; box-shadow: 0 0 18px #40cde266; }
+.app-shell:has(app-books-page, app-authors-page, app-loans-page) footer { border-color: #ffffff1c; color: #929aa9; }

@@ -53,6 +53,20 @@ export class BooksPage implements OnInit {
     return this.authors.find((author) => author._id === authorId)?.name ?? 'Autor no encontrado';
   }
 
+  coverVariant(book: Book): number {
+    return this.hashValue(book._id) % 3;
+  }
+
+  authorBadgeVariant(authorId: string): number {
+    return this.hashValue(authorId) % 3;
+  }
+
+  private hashValue(value: string): number {
+    let hash = 0;
+    for (const character of value) hash = (hash * 31 + character.charCodeAt(0)) >>> 0;
+    return hash;
+  }
+
   loadBooks(): void {
     this.loading = true;
     this.errorMessage = '';

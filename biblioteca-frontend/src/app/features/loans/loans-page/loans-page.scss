@@ -53,3 +53,34 @@ form label { color: #43433c; font-size: .88rem; font-weight: 700; }
   .search, .search input { width: 100%; }
   th, td { padding: .8rem; }
 }
+
+:host { color: #f4f6fb; }
+h1 { letter-spacing: -.035em; }
+.eyebrow { color: #69d7d4; }
+.muted, small, th, .empty-state { color: #9da5b5; }
+.metric-card, .panel, .detail-card { border-color: #ffffff24; background: #10141dcc; box-shadow: 0 12px 34px #0002; }
+.metric-card { color: #c1c7d2; }
+.metric-card strong { color: #f8fafc; }
+.metric-card:nth-child(1) { border-top-color: #55d5d4; }
+.metric-card:nth-child(2) { border-top-color: #d365cc; }
+.metric-card:nth-child(3) { border-top-color: #746cf5; }
+input, select { border-color: #ffffff2a; color: #f4f6fb; background: #ffffff10; }
+input::placeholder { color: #9299a8; }
+input:focus, select:focus { border-color: #6b74f5; outline: 2px solid #6b74f544; }
+select option { color: #f4f6fb; background: #151a25; }
+.button-primary { background: linear-gradient(110deg, #6253ee, #0dcbd5); box-shadow: 0 5px 20px #6555ee44; }
+.button-primary:hover:not(:disabled) { filter: brightness(1.12); }
+.button-quiet, .button-danger { color: #a7afbd; background: transparent; }
+.button-quiet:hover:not(:disabled) { color: #f4f6fb; background: #ffffff12; }
+.button-danger:hover:not(:disabled) { color: #ff8794; background: #e34f6630; }
+td { border-color: #ffffff1c; }
+tr:hover td { background: #ffffff08; }
+.status-returned { border: 1px solid #37c99588; color: #7ce4bc; background: #248b6330; }
+.status-active { border: 1px solid #e9b73888; color: #f4d266; background: #a77a1c30; box-shadow: 0 0 12px #e9b73822; }
+.notice-success { border: 1px solid #37c99566; color: #7ce4bc; background: #248b6322; }
+.notice-error, .form-error { border: 1px solid #e35b7066; color: #ff9aa6; background: #e34f6622; }
+.detail-card p:not(.eyebrow) { color: #c2c8d3; }
+.close-button { color: #a7afbd; }
+.modal-backdrop { background: #05070cbb; backdrop-filter: blur(8px); }
+.modal { border: 1px solid #ffffff24; background: #111622; box-shadow: 0 24px 70px #0008; }
+form label { color: #d5d9e2; }
