@@ -36,4 +36,4 @@ export default router;
 & $git push origin main
 
 */
-// hola 
+// npm --prefix .\biblioteca-frontend start -- --host 0.0.0.0
