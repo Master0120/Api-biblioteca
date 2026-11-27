@@ -31,3 +31,7 @@ npm run build:frontend
 ```
 
 Consulta [biblioteca-api/README.md](./biblioteca-api/README.md) para los endpoints del backend y [biblioteca-frontend/README.md](./biblioteca-frontend/README.md) para las pantallas, configuración y validaciones del frontend.
+
+## Publicar el frontend en Vercel
+
+En la configuración del proyecto de Vercel, selecciona la raíz del repositorio (`.`) como **Root Directory**. El archivo `vercel.json` instala las dependencias del frontend, compila Angular y publica `biblioteca-frontend/dist/biblioteca-frontend/browser`, con una regla para que las rutas de la aplicación funcionen al abrirlas directamente. Después de subir los cambios al repositorio conectado, crea un nuevo despliegue de producción.
